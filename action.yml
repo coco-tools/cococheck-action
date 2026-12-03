@@ -9,16 +9,17 @@ branding:
 inputs:
   from:
     description: >-
-      Check only the commits after this one (exclusive). Defaults to the base commit of a pull
-      request, or the previous head of the branch for a push. If it is empty or the all-zero SHA of
-      a new branch, all commits up to `to` are checked. If the commit is not in the repository, for
-      example the previous head of a branch after a force-push, only `to` is checked.
-    default: ${{ github.event.pull_request.base.sha || github.event.before }}
+      Check only the commits after this one (exclusive). Defaults to the base commit of a merge
+      group or a pull request, or the previous head of the branch for a push. If it is empty or the
+      all-zero SHA of a new branch, all commits up to `to` are checked. If the commit is not in the
+      repository, for example the previous head of a branch after a force-push, only `to` is
+      checked.
+    default: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || github.event.before }}
   to:
     description: >-
-      The last commit to check (inclusive). Defaults to the head commit of a pull request, or the
-      pushed commit for a push.
-    default: ${{ github.event.pull_request.head.sha || github.sha }}
+      The last commit to check (inclusive). Defaults to the head commit of a merge group or a pull
+      request, or the pushed commit for a push.
+    default: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha || github.sha }}
   config:
     description: >-
       Path to the config file. Defaults to the first of cococheck.yml, cococheck.yaml,

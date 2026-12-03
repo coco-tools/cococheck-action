@@ -17,6 +17,8 @@ on:
     branches:
       - main
   pull_request:
+  # Only needed if the repository uses a merge queue.
+  merge_group:
 
 permissions:
   contents: read
@@ -39,6 +41,13 @@ commits up to the pushed one are checked. After a force-push, the previous head 
 usually no longer part of the clone, even with `fetch-depth: 0`, because no ref points to it
 anymore. Then only the pushed commit is checked.
 
+For a merge group of a [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue),
+the action checks the commits between the base and the head commit of the merge group. These are
+the commits that are added to the target branch, so with the squash merge method, the squashed
+commit that GitHub creates from the pull request is checked. They also include the commits of the
+pull requests ahead in the queue. Merge commits are ignored by default, see `ignore_merge_commits`
+in the configuration of CoCoCheck.
+
 CoCoCheck reads its configuration from the first of `cococheck.yml`, `cococheck.yaml`,
 `.cococheck.yml`, or `.cococheck.yaml` that exists in the root of the repository. See the
 [configuration reference](https://github.com/coco-tools/cococheck/blob/main/docs/configuration.md).
@@ -50,8 +59,8 @@ missing.
 
 | Input           | Description                                                                 | Default                                     |
 |-----------------|-----------------------------------------------------------------------------|---------------------------------------------|
-| `from`          | Check only the commits after this one. It is not checked itself. If it is not in the repository, only `to` is checked. | Base commit of the pull request, or the previous head of the pushed branch |
-| `to`            | The last commit to check. It is checked itself.                             | Head commit of the pull request, or the pushed commit |
+| `from`          | Check only the commits after this one. It is not checked itself. If it is not in the repository, only `to` is checked. | Base commit of the merge group or pull request, or the previous head of the pushed branch |
+| `to`            | The last commit to check. It is checked itself.                             | Head commit of the merge group or pull request, or the pushed commit |
 | `config`        | Path to the config file.                                                    | `cococheck.yml`, `cococheck.yaml`, `.cococheck.yml`, or `.cococheck.yaml` |
 | `deny-warnings` | Fail the checks for commits that only violate rules with severity `warning`. | `false`                                     |
 | `args`          | Additional command-line arguments for CoCoCheck, separated by whitespace.   |                                             |
