@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/coco-tools/cococheck-action/compare/v1.0.2...v1.1.0) (2026-12-03)
+
+
+### Features
+
+* Support merge groups by default ([6af8ac5](https://github.com/coco-tools/cococheck-action/commit/6af8ac5025a0632f98c4e0d0eb62ddb0cc369d07))
+
 ## [1.0.2](https://github.com/coco-tools/cococheck-action/compare/v1.0.1...v1.0.2) (2026-11-28)
 
 
