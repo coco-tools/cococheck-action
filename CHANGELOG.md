@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/coco-tools/cococheck-action/compare/v1.1.0...v1.1.1) (2026-12-12)
+
+
+### Dependencies
+
+* Update dependency coco-tools/cococheck to v0.3.0 ([455c9c1](https://github.com/coco-tools/cococheck-action/commit/455c9c19de39efe7d7dfab67b6dedc0a8d410b81))
+
 ## [1.1.0](https://github.com/coco-tools/cococheck-action/compare/v1.0.2...v1.1.0) (2026-12-03)
 
 
